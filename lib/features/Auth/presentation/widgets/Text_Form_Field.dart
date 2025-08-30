@@ -1,13 +1,18 @@
+import 'package:hykaity/core/Utils/exports.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
-import 'package:hykaity/core/Utils/Text_Styles.dart';
 
 class CustomTextFormField extends StatelessWidget {
   const CustomTextFormField(
-      {super.key, required this.hintText, required this.textInputType,this.suffixIcon,
-        this.onSaved,
-        this.obscureText = false,required this.prefixIcon});
+      {super.key,
+      required this.hintText,
+      required this.textInputType,
+      this.suffixIcon,
+      this.onSaved,
+      this.obscureText = false,
+      required this.prefixIcon,
+      required this.controller, required String? Function(dynamic value) validator});
   final String hintText;
+  final TextEditingController? controller;
   final TextInputType textInputType;
   final Widget? suffixIcon;
   final Widget prefixIcon;
@@ -16,8 +21,9 @@ class CustomTextFormField extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.only(left: 21,right: 33,bottom: 16),
+      padding: const EdgeInsets.only(left: 21, right: 33, bottom: 16),
       child: TextFormField(
+        controller: controller,
         obscureText: obscureText,
         onSaved: onSaved,
         validator: (value) {
@@ -31,7 +37,7 @@ class CustomTextFormField extends StatelessWidget {
           prefixIcon: prefixIcon,
           suffixIcon: suffixIcon,
           suffixIconColor: Color(0xffB1ACAC),
-          prefixIconColor:  Color(0xffB1ACAC),
+          prefixIconColor: Color(0xffB1ACAC),
           hintStyle: Styles.w40014.copyWith(
             color: Colors.black.withValues(alpha: 0.45),
           ),

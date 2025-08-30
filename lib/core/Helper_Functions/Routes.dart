@@ -1,4 +1,3 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:hykaity/features/Auth/presentation/views/LogIn-View.dart';
 import 'package:hykaity/features/Auth/presentation/views/SignUp_View.dart';
@@ -6,26 +5,40 @@ import 'package:hykaity/features/Auth/presentation/views/Verify_Email_View.dart'
 import 'package:hykaity/features/Onboarding/presentation/views/Onboarding_View.dart';
 import 'package:hykaity/features/Splash/presentation/view/Splash_View.dart';
 
-Route<dynamic>onGeneratedRoute(RouteSettings settings)
-{
-  switch(settings.name)
-  {
+Route<dynamic> onGeneratedRoute(RouteSettings settings) {
+  switch (settings.name) {
     case SplashView.routeName:
-      return MaterialPageRoute(builder: (context)=>SplashView());
+      return MaterialPageRoute(builder: (context) => SplashView());
 
     case OnboardingView.routeName:
-      return MaterialPageRoute(builder: (context)=>OnboardingView());
+      return MaterialPageRoute(builder: (context) => OnboardingView());
 
     case LoginView.routeName:
-      return MaterialPageRoute(builder: (context)=>LoginView());
+      return MaterialPageRoute(builder: (context) => LoginView());
 
     case SignupView.routeName:
-      return MaterialPageRoute(builder: (context)=>SignupView());
+      return MaterialPageRoute(builder: (context) => SignupView());
 
     case VerifyEmailView.routeName:
-      return MaterialPageRoute(builder: (context)=>VerifyEmailView());
+      final args = settings.arguments as Map<String, String>?;
+      final userId = args?['userId'];
+      final email = args?['email'];
+      if (userId != null && email != null) {
+        return MaterialPageRoute(
+          builder: (context) => VerifyEmailView(userId: userId, email: email),
+        );
+      } else {
+        // Handle invalid or missing arguments
+        return MaterialPageRoute(
+          builder: (context) => Scaffold(
+            body: Center(
+              child: Text('Invalid verification request'),
+            ),
+          ),
+        );
+      }
 
     default:
-      return MaterialPageRoute(builder: (context)=>Scaffold());
+      return MaterialPageRoute(builder: (context) => Scaffold());
   }
 }

@@ -1,9 +1,5 @@
 
-import 'dart:ui';
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
-import 'package:hykaity/core/Utils/Constants.dart';
-
+import 'package:hykaity/core/Utils/exports.dart';
 abstract class Styles
 {
   static const TextStyle w70024 = TextStyle(

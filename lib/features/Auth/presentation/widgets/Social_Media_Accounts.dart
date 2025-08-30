@@ -1,10 +1,6 @@
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
-import 'package:hykaity/core/Utils/Text_Styles.dart';
 import 'package:hykaity/features/Auth/presentation/widgets/Social_Media_Button.dart';
-import 'package:hykaity/generated/assets.dart';
-
+import 'package:hykaity/core/Utils/exports.dart';
+import 'package:flutter/material.dart';
 class SocialMediaAccounts extends StatelessWidget {
   const SocialMediaAccounts({super.key});
 
@@ -24,11 +20,11 @@ class SocialMediaAccounts extends StatelessWidget {
                 ),
               ),
               Padding(
-                padding: EdgeInsets.symmetric(horizontal: 8),
-                child: Text(
-                    'Or',
-                    style:Styles.w40014.copyWith(color:Color(0xFF4B5368),)
-                ),
+                padding: EdgeInsets.symmetric(horizontal: 8.w),
+                child: Text('Or',
+                    style: Styles.w40014.copyWith(
+                      color: Color(0xFF4B5368),
+                    )),
               ),
               Expanded(
                 child: Divider(
@@ -39,16 +35,19 @@ class SocialMediaAccounts extends StatelessWidget {
             ],
           ),
         ),
-        SocialMediaButton(text: 'Continue with Apple', image: Assets.iconsApple,
-          onTap: () {
-
-        },),
-        SizedBox(height: 16,),
-        SocialMediaButton(text: 'Continue with Google', image: Assets.iconsGoogle,
-          onTap: () {
-
-          },),
-
+        SocialMediaButton(
+          text: 'Continue with Apple',
+          image: Assets.iconsApple,
+          onTap: () {},
+        ),
+        SizedBox(
+          height: 16,
+        ),
+        SocialMediaButton(
+          text: 'Continue with Google',
+          image: Assets.iconsGoogle,
+          onTap: () {},
+        ),
       ],
     );
   }

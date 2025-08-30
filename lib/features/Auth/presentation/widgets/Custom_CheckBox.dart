@@ -1,33 +1,40 @@
-import 'package:flutter/cupertino.dart';
+import 'package:hykaity/core/Utils/exports.dart';
 import 'package:flutter/material.dart';
-import 'package:hykaity/core/Utils/Constants.dart';
 
 class CustomCheckbox extends StatelessWidget {
-  const CustomCheckbox({super.key, required this.isChecked, required this.onChanged});
+  const CustomCheckbox(
+      {super.key, required this.isChecked, required this.onChanged});
   final bool isChecked;
-  final ValueChanged<bool>onChanged;
+  final ValueChanged<bool> onChanged;
   @override
   Widget build(BuildContext context) {
-    return  InkWell(
-      onTap: (){
+    return InkWell(
+      onTap: () {
         onChanged(!isChecked);
       },
       child: AnimatedContainer(
         duration: Duration(milliseconds: 100),
-        width: 12,
-        height: 12,
+        width: 20.h,
+        height: 15.w,
         clipBehavior: Clip.antiAlias,
         decoration: ShapeDecoration(
-          color:isChecked? kPrimaryColor:Colors.white ,
+          color: isChecked ? kPrimaryColor : white,
           shape: RoundedRectangleBorder(
             side: BorderSide(
               width: 1,
-              color: isChecked?Colors.transparent:const Color(0xFFDCDEDE),
+              color: isChecked ? Colors.transparent : const Color(0xFFDCDEDE),
             ),
             borderRadius: BorderRadius.circular(3),
           ),
         ),
-        child:isChecked? Center(child: Icon(Icons.check,color: Colors.white,size: 8,)):SizedBox(),
+        child: isChecked
+            ? Center(
+                child: Icon(
+                Icons.check,
+                color: white,
+                size: 8.w,
+              ))
+            : SizedBox(),
       ),
     );
   }
