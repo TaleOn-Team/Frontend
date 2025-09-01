@@ -1,5 +1,4 @@
-import 'package:flutter/cupertino.dart';
-import 'package:hykaity/generated/assets.dart';
+import 'package:hykaity/core/Utils/exports.dart';
 
 class AuthBody extends StatelessWidget {
   const AuthBody({super.key, required this.child, required this.image});
@@ -26,8 +25,8 @@ final String image;
               color: const Color(0x2D797979),
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.only(
-                  topLeft: Radius.circular(32),
-                  topRight: Radius.circular(32),
+                  topLeft: Radius.circular(32.r),
+                  topRight: Radius.circular(32.r),
                 ),
               ),
             ),

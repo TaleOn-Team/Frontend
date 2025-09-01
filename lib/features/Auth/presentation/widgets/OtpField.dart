@@ -1,15 +1,16 @@
+import 'package:hykaity/core/Utils/exports.dart';
 import 'package:flutter/material.dart';
-import 'package:hykaity/core/Utils/Constants.dart';
-
 class OtpField extends StatefulWidget {
-  const OtpField({super.key});
+  const OtpField({super.key, this.keyOtp});
+
+  final GlobalKey<OtpFieldState>? keyOtp;
 
   @override
-  State<OtpField> createState() => _OtpFieldState();
+  State<OtpField> createState() => OtpFieldState();
 }
 
-class _OtpFieldState extends State<OtpField> {
-  final int otpLength = 4;
+class OtpFieldState extends State<OtpField> {
+  final int otpLength = 6; // Updated to 6 digits
 
   late List<TextEditingController> controllers;
   late List<FocusNode> focusNodes;
@@ -19,6 +20,7 @@ class _OtpFieldState extends State<OtpField> {
     super.initState();
     controllers = List.generate(otpLength, (_) => TextEditingController());
     focusNodes = List.generate(otpLength, (_) => FocusNode());
+    print('OtpField initialized with $otpLength controllers');
   }
 
   @override
@@ -30,10 +32,16 @@ class _OtpFieldState extends State<OtpField> {
       f.dispose();
     }
     super.dispose();
+    print('OtpField disposed');
+  }
+
+  String getOtp() {
+    return controllers.map((c) => c.text).join();
   }
 
   @override
   Widget build(BuildContext context) {
+    print('Building OtpField');
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: List.generate(otpLength, (index) {
@@ -49,31 +57,26 @@ class _OtpFieldState extends State<OtpField> {
               style: const TextStyle(
                 fontSize: 20,
                 fontWeight: FontWeight.bold,
-                color: kSecondaryColor
+                color: kSecondaryColor,
               ),
               keyboardType: TextInputType.number,
               maxLength: 1,
               decoration: InputDecoration(
                 counterText: "",
                 filled: true,
-                fillColor: Colors.white,
+                fillColor:white,
                 border: buildBorder(),
                 enabledBorder: buildBorder(),
                 focusedBorder: buildBorder(),
               ),
               onChanged: (value) {
-                if (value.isNotEmpty) {
-                  // Move to next field
-                  if (index + 1 < otpLength) {
-                    FocusScope.of(context).requestFocus(focusNodes[index + 1]);
-                  } else {
-                    FocusScope.of(context).unfocus();
-                  }
-                } else {
-                  // If user deletes, go back
-                  if (index > 0) {
-                    FocusScope.of(context).requestFocus(focusNodes[index - 1]);
-                  }
+                print('OTP field $index changed to: $value');
+                if (value.isNotEmpty && index + 1 < otpLength) {
+                  FocusScope.of(context).requestFocus(focusNodes[index + 1]);
+                } else if (value.isEmpty && index > 0) {
+                  FocusScope.of(context).requestFocus(focusNodes[index - 1]);
+                } else if (value.isNotEmpty && index == otpLength - 1) {
+                  FocusScope.of(context).unfocus();
                 }
               },
             ),
@@ -88,7 +91,7 @@ class _OtpFieldState extends State<OtpField> {
       borderRadius: BorderRadius.circular(10),
       borderSide: const BorderSide(
         width: 1,
-        color: kSecondaryColor
+        color: kSecondaryColor,
       ),
     );
   }

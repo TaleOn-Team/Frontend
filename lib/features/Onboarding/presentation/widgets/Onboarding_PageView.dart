@@ -14,7 +14,7 @@ class OnboardingPageview extends StatelessWidget {
         //first page view
         OnboardingPageviewItem(
           pageViewModel: PageViewModel(
-              backGroundImage: Assets.imagesOnboardingimage1,
+            backGroundImage: Assets.imagesOnboardingimage1,
             subTitle: 'إجعل طفلك أكثر طموح وإبتكاراً',
             title: 'إصنع قصصاً مخصصة لطفلك...',
           ),
@@ -25,17 +25,15 @@ class OnboardingPageview extends StatelessWidget {
           pageViewModel: PageViewModel(
               backGroundImage: Assets.imagesOnboardingimage2,
               subTitle: 'قم بتحفيزة وتشجعيه ليصل إلى لهدفة',
-              title:'إجعل طفلك يبدء رحلتة بمفرده'
-          ),
+              title: 'إجعل طفلك يبدء رحلتة بمفرده'),
         ),
 
-          //third page view
+        //third page view
         OnboardingPageviewItem(
           pageViewModel: PageViewModel(
               backGroundImage: Assets.imagesOnboardingimage3,
               subTitle: 'إستمرار - قوة - عزيمه - إرادة تصل مبكراً',
-              title:'إستمر تصل لهدفك'
-          ),
+              title: 'إستمر تصل لهدفك'),
         ),
       ],
     );
